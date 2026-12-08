@@ -18,14 +18,14 @@
     ./modules/nix/mod.nix
   ];
 
-  home.packages = with pkgs; [ wslu ];
+  home.packages = with pkgs; [ wsl-open ];
   home = {
     username = "hugosum";
     homeDirectory = "/home/hugosum";
   };
 
   # REF https://superuser.com/a/1368878
-  home.sessionVariables = { BROWSER = "wslview"; };
+  home.sessionVariables = { BROWSER = "wsl-open"; };
 
   fonts.fontconfig.enable = lib.mkForce false;
 

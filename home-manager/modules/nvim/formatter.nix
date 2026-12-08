@@ -16,7 +16,7 @@
     templ
     gotools
     stylua
-    nixfmt-classic
+    nixfmt
     just
     kulala-fmt
     ruff

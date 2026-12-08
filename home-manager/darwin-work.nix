@@ -11,7 +11,11 @@ in {
     homeDirectory = lib.mkForce "/Users/${username}";
     packages = with pkgs; [ docker_29 (azure-cli.withExtensions [ pkgs.azure-cli.extensions.azure-devops ]) dotnetCorePackages.sdk_9_0];
   };
-  
+
+  programs.zsh.profileExtra = ''
+    source ~/.orbstack/shell/init.zsh 2>/dev/null || :
+  '';
+
   programs.git.settings = {
     user = {
       email = lib.mkForce "hsum@trintech.com";

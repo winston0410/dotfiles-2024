@@ -54,12 +54,7 @@
     pkgs.shellcheck
     pkgs.lemminx
     pkgs.systemd-lsp
-    # odin pins llvmPackages_18, whose compiler-rt 18 fuzzer fails to build
-    # against the apple-sdk-26.4 libcxx (std::__countl_zero). Build odin (and
-    # thus ols + bundled odinfmt) against the cached llvm 20 instead.
-    (pkgs.ols.override {
-      odin = pkgs.odin.override { llvmPackages_18 = pkgs.llvmPackages_20; };
-    })
+    pkgs.ols
     # (pkgs.stdenv.mkDerivation rec {
     #   pname = "npm-workspaces-lsp";
     #   version = "0.1.0"; # update per release

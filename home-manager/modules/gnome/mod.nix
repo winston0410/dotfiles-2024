@@ -1,5 +1,6 @@
 { inputs, lib, config, pkgs, ... }: {
   home.pointerCursor = {
+    enable = true;
     package = pkgs.phinger-cursors;
     name = "phinger-cursors-light";
      # REF https://linux-tips.com/t/setting-cursor-size-in-gnome/835
@@ -71,7 +72,7 @@
       disable-user-extensions = false;
       enabled-extensions = [
         "Vitals@CoreCoding.com"
-        "wiggle@mechtifs"
+        pkgs.gnomeExtensions.wiggly.extensionUuid
         "status-icons@gnome-shell-extensions.gcampax.github.com"
         "user-theme@gnome-shell-extensions.gcampax.github.com"
         "app-hider@lynith.dev"
@@ -121,7 +122,7 @@
   home.packages = with pkgs; [
     nautilus
     gnomeExtensions.vitals
-    gnomeExtensions.wiggle
+    gnomeExtensions.wiggly
     gnomeExtensions.status-icons
     gnomeExtensions.user-themes
     gnomeExtensions.paperwm

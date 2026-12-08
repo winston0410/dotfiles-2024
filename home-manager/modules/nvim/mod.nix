@@ -115,14 +115,15 @@
       procs
       # molten.nvim
       python313Packages.jupytext
-    ] ++ lib.optionals pkgs.stdenv.isDarwin [
+    ] ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
       unstable.macism
       # img-clip.nvim
       pkgs.pngpaste
-    ] ++ lib.optionals pkgs.stdenv.isLinux [
+    ] ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
       # needed for treesitter, but only install in Linux, so we can still use MacOS's default gcc and won't conflict with it
       gcc14
-      # vectorcode, cannot build on Darwin yet
+    ] ++ lib.optionals (pkgs.stdenv.hostPlatform.isLinux
+      && lib.meta.availableOn pkgs.stdenv.hostPlatform vectorcode) [
       vectorcode
     ];
 

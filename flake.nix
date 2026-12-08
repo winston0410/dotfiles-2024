@@ -4,7 +4,7 @@
   # REF https://github.com/Mic92/sops-nix
   # investigate later
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
 
     nur.url = "github:nix-community/NUR/master";
     nur.inputs.nixpkgs.follows = "nixpkgs";
@@ -36,7 +36,7 @@
     rust-overlay.inputs.nixpkgs.follows = "nixpkgs";
 
     # Home manager
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
     nixpkgs-firefox-darwin.url =
@@ -93,7 +93,7 @@
       darwin-builder = nixpkgs.lib.nixosSystem {
         system = linuxArmSystem;
         modules = [
-          "${nixpkgs}/nixos/modules/profiles/macos-builder.nix"
+          "${nixpkgs}/nixos/modules/profiles/nix-builder-vm.nix"
           {
             virtualisation.host.pkgs = darwinArmPkgs;
             # REF https://github.com/NixOS/nixpkgs/issues/229542

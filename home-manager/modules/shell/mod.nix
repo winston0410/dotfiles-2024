@@ -95,6 +95,7 @@
   programs.carapace.package = pkgs.carapace;
 
   programs.nushell.enable = true;
+  programs.nushell.loadSessionVariables = false;
   programs.nushell.package = pkgs.nushell;
   programs.nushell.configFile.source = ./config.nu;
 

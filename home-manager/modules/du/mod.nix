@@ -9,7 +9,7 @@
   home.packages = with pkgs; [ 
     dua
     duf
-  ] ++ lib.optionals pkgs.stdenv.isLinux [
+  ] ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
     detox
   ];
 }

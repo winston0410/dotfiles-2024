@@ -15,12 +15,10 @@
   # boot.plymouth.theme = "nixos-bgrt";
   boot.plymouth.theme = "breeze";
   boot.consoleLogLevel = 0;
-  boot.initrd.verbose = false;
   # so the boot loader screen does not look blurry
   boot.loader.systemd-boot.consoleMode = "max";
 
   networking.hostName = "nixos";
-  networking.wireless.enable = false;
   networking.networkmanager.enable = true;
   boot.kernelPackages = pkgs.linuxPackages_6_12;
   boot.kernelParams = [ ] ++ (lib.lists.optionals config.hardware.nvidia.open [
@@ -71,8 +69,8 @@
   # Enable the X11 windowing system.
   services.xserver.enable = true;
   # Enable the GNOME Desktop Environment.
-  services.xserver.displayManager.gdm.enable = true;
-  services.xserver.desktopManager.gnome.enable = true;
+  services.displayManager.gdm.enable = true;
+  services.desktopManager.gnome.enable = true;
   services.xserver.excludePackages = with pkgs; [ xterm ];
   programs.dconf.enable = true;
   programs.ssh.enableAskPassword = false;
@@ -107,9 +105,10 @@
     enable = true;
     nssmdns4 = true;
     openFirewall = true;
-    publish = {
-      enable = true;
-      userServices = true;
+    settings.publish = {
+      disable-publishing = false;
+      disable-user-service-publishing = false;
+      publish-addresses = true;
     };
   };
   services.pulseaudio.enable = false;

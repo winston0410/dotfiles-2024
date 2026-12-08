@@ -5,8 +5,8 @@
   # TODO figure out why the list here never worked
   # https://discourse.nixos.org/t/trusted-users-is-ignored-in-config-nix-nix-conf/41885
   nix.settings.trusted-users = [ ]
-    ++ lib.optionals pkgs.stdenv.isDarwin [ "@admin" ]
-    ++ lib.optionals pkgs.stdenv.isLinux [ "@wheel" ];
+    ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [ "@admin" ]
+    ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [ "@wheel" ];
   nix.settings.use-xdg-base-directories = true;
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nix.settings.auto-optimise-store = true;

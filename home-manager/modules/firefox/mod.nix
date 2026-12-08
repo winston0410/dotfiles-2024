@@ -5,6 +5,7 @@
   };
   programs.firefox = {
     enable = true;
+    configPath = ".mozilla/firefox";
     package = (pkgs.firefox.override {
       nativeMessagingHosts = [ pkgs.gnome-browser-connector ];
     });
@@ -73,7 +74,7 @@
             };
           };
         };
-        extensions = with pkgs; [
+        extensions.packages = with pkgs; [
           nur.repos.rycee.firefox-addons.bitwarden
           nur.repos.rycee.firefox-addons.ublock-origin
         ];
