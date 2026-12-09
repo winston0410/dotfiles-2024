@@ -1,4 +1,4 @@
-{ inputs, lib, config, pkgs, unstable, ... }:
+{ inputs, lib, config, pkgs, ... }:
 let username = "kghugo";
 in {
   imports = [

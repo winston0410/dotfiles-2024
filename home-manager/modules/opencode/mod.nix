@@ -1,6 +1,6 @@
-{ inputs, lib, config, pkgs, unstable, ... }: {
+{ inputs, lib, config, pkgs, ... }: {
   home.packages = with pkgs; [
-    unstable.opencode
+    pkgs.opencode
   ];
   xdg.configFile = {
     "opencode/opencode.jsonc" = { source = ./opencode.jsonc; };

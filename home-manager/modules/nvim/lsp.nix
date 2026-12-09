@@ -1,4 +1,4 @@
-{ inputs, unstable, lib, config, pkgs,  ... }: {
+{ inputs, lib, config, pkgs,  ... }: {
   home.packages = let
   in [
     # REF https://github.com/NixOS/nixpkgs/pull/385105
@@ -33,7 +33,7 @@
     pkgs.yaml-language-server
     pkgs.vim-language-server
     pkgs.basedpyright
-    unstable.typescript
+    pkgs.typescript
     # pkgs.haskellPackages.dhall-lsp-server
     pkgs.terraform-ls
     pkgs.solargraph

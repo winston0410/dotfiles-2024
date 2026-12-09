@@ -14,10 +14,12 @@
 
     sops-nix.url = "github:Mic92/sops-nix";
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";
-    neovim-nightly-overlay.url = "github:nix-community/neovim-nightly-overlay";
-    openspec.url = "github:Fission-AI/OpenSpec";
 
-    unstable.url = "github:nixos/nixpkgs";
+    neovim-nightly-overlay.url = "github:nix-community/neovim-nightly-overlay";
+    neovim-nightly-overlay.inputs.nixpkgs.follows = "nixpkgs";
+
+    openspec.url = "github:Fission-AI/OpenSpec";
+    openspec.inputs.nixpkgs.follows = "nixpkgs";
 
     # FIXME cannot build sbcl correctly
     # mac-app-util.url = "github:hraban/mac-app-util";
@@ -27,10 +29,12 @@
     emmylua-analyzer-rust.inputs.nixpkgs.follows = "nixpkgs";
     emmylua-analyzer-rust.inputs.rust-overlay.follows = "rust-overlay";
 
-    # unstable
     nixd.url = "github:nix-community/nixd";
+    nixd.inputs.nixpkgs.follows = "nixpkgs";
+    nixd.inputs.flake-parts.inputs.nixpkgs-lib.follows = "nixpkgs";
 
-    darwin.url = "github:lnl7/nix-darwin";
+    darwin.url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
+    darwin.inputs.nixpkgs.follows = "nixpkgs";
 
     rust-overlay.url = "github:oxalica/rust-overlay";
     rust-overlay.inputs.nixpkgs.follows = "nixpkgs";
@@ -44,7 +48,7 @@
     nixpkgs-firefox-darwin.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = { self, nixpkgs, unstable, home-manager, nixd, darwin, rust-overlay
+  outputs = { self, nixpkgs, home-manager, nixd, darwin, rust-overlay
     , sops-nix, nur, nixpkgs-firefox-darwin, ... }@inputs:
 
     let
@@ -75,21 +79,6 @@
         overlays = overlays;
       };
 
-      unstablePkgs = import unstable {
-        config.allowUnfree = true;
-        system = darwinArmSystem;
-      };
-
-      unstableLinuxAmdPkgs = import unstable {
-        config.allowUnfree = true;
-        system = linuxAmdSystem;
-      };
-
-      unstableLinuxArmPkgs = import unstable {
-        config.allowUnfree = true;
-        system = linuxArmSystem;
-      };
-
       darwin-builder = nixpkgs.lib.nixosSystem {
         system = linuxArmSystem;
         modules = [
@@ -108,7 +97,6 @@
           extraSpecialArgs = {
             inherit inputs outputs;
             system = darwinArmSystem;
-            unstable = unstablePkgs;
           };
           modules = [
             # inputs.mac-app-util.homeManagerModules.default
@@ -122,7 +110,6 @@
           extraSpecialArgs = {
             inherit inputs outputs;
             system = darwinArmSystem;
-            unstable = unstablePkgs;
           };
           modules = [
             # inputs.mac-app-util.homeManagerModules.default
@@ -135,7 +122,6 @@
           extraSpecialArgs = {
             inherit inputs outputs;
             system = linuxAmdSystem;
-            unstable = unstableLinuxAmdPkgs;
           };
           modules = [
             inputs.sops-nix.homeManagerModules.sops
@@ -148,7 +134,6 @@
           extraSpecialArgs = {
             inherit inputs outputs;
             system = linuxArmSystem;
-            unstable = unstableLinuxArmPkgs;
           };
           modules = [
             inputs.sops-nix.homeManagerModules.sops
@@ -161,7 +146,6 @@
           extraSpecialArgs = {
             inherit inputs outputs;
             system = linuxAmdSystem;
-            unstable = unstableLinuxAmdPkgs;
           };
           modules =
             [ inputs.sops-nix.homeManagerModules.sops ./home-manager/wsl.nix ];

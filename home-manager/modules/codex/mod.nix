@@ -1,5 +1,5 @@
-{ inputs, lib, config, pkgs, unstable, ... }: {
-  home.packages = [ unstable.codex unstable.codex-acp ];
+{ inputs, lib, config, pkgs, ... }: {
+  home.packages = [ pkgs.codex pkgs.codex-acp ];
   # home.file = {
   #   ".codex/config.toml" = { source = ./config.toml; };
   # };

@@ -1,8 +1,7 @@
-{ inputs, lib, config, pkgs, unstable, ... }:
+{ inputs, lib, config, pkgs, ... }:
 let username = "hugosum";
 in {
   imports = [
-    # ./modules/gemini/mod.nix
     ./modules/git/mod.nix
     ./modules/nvim/mod.nix
     ./modules/bat/mod.nix

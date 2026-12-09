@@ -1,4 +1,4 @@
-{ inputs, lib, unstable, config, pkgs,  ... }: {
+{ inputs, lib, config, pkgs,  ... }: {
   # home.shell.enableShellIntegration = true;
 
   programs.zsh = {

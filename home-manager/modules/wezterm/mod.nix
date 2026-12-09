@@ -1,4 +1,4 @@
-{ inputs, lib, config, pkgs, unstable, ... }:
+{ inputs, lib, config, pkgs, ... }:
 let
   weztermTerminfoSrc = pkgs.fetchurl {
     url = "https://raw.githubusercontent.com/wezterm/wezterm/52c3515037518b826f32609179383948217d5a33/termwiz/data/wezterm.terminfo";

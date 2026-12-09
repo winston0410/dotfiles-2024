@@ -1,10 +1,9 @@
-{ inputs, unstable, lib, config, pkgs, ... }: {
+{ inputs, lib, config, pkgs, ... }: {
 
   imports = [ ./lsp.nix ./formatter.nix ./dap.nix ];
 
   programs.neovim = {
     enable = true;
-    # package = lib.mkDefault unstable.neovim-unwrapped;
     package = pkgs.neovim-unwrapped;
     extraLuaPackages = (ps:
       with ps; [
@@ -94,7 +93,7 @@
       fluidsynth
       soundfont-fluid
       # zk notetaking
-      unstable.zk
+      pkgs.zk
     ] ++ [ # mcphub.nvim
       uv
     ] ++ [
@@ -116,7 +115,7 @@
       # molten.nvim
       python313Packages.jupytext
     ] ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
-      unstable.macism
+      pkgs.macism
       # img-clip.nvim
       pkgs.pngpaste
     ] ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [

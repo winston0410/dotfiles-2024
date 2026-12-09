@@ -1,4 +1,4 @@
-{ inputs, lib, config, pkgs, unstable,  ... }: {
+{ inputs, lib, config, pkgs,  ... }: {
   imports = [
     ./modules/git/mod.nix
     ./modules/nvim/mod.nix

@@ -1,4 +1,4 @@
-{ inputs, lib, config, pkgs, unstable, ... }: {
+{ inputs, lib, config, pkgs, ... }: {
   home.packages = with pkgs; [
     joker
     dockerfmt
