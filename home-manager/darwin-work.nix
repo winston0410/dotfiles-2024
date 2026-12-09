@@ -9,7 +9,12 @@ in {
   home = {
     username = lib.mkForce username;
     homeDirectory = lib.mkForce "/Users/${username}";
-    packages = with pkgs; [ docker_29 (azure-cli.withExtensions [ pkgs.azure-cli.extensions.azure-devops ]) dotnetCorePackages.sdk_9_0];
+    packages = with pkgs; [
+      docker_29
+      (azure-cli.withExtensions [ pkgs.azure-cli.extensions.azure-devops ])
+      dotnetCorePackages.sdk_9_0
+      (lib.lowPrio lean4)
+    ];
   };
 
   programs.zsh.profileExtra = ''
