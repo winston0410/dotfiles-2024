@@ -84,7 +84,7 @@
 
       usage() {
         printf '%s\n' \
-          'Usage: wifi <name> {up|down}' \
+          'Usage: wifi <section-name> {up|down}' \
           '       wifi list' >&2
         exit 2
       }
