@@ -88,7 +88,7 @@
       }
 
       if [ "$#" -eq 1 ] && [ "$1" = list ]; then
-        exec ssh "$router" 'uci show wireless'
+        exec ssh "$router" "uci show wireless | sed -n 's/^wireless\.\([^=]*\)=wifi-iface$/\1/p'"
       fi
 
       [ "$#" -eq 2 ] || usage
