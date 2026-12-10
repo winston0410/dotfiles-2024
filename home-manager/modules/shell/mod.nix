@@ -80,10 +80,16 @@
     # For starship git_status module
     pkgs.gitoxide
     (pkgs.writeShellScriptBin "wifi" ''
+      router=root@192.168.1.1
+
       usage() {
-        printf '%s\n' 'Usage: wifi <name> {up|down}' >&2
+        printf '%s\n' 'Usage: wifi <name> {up|down}' '       wifi list' >&2
         exit 2
       }
+
+      if [ "$#" -eq 1 ] && [ "$1" = list ]; then
+        exec ssh "$router" 'uci show wireless'
+      fi
 
       [ "$#" -eq 2 ] || usage
 
@@ -100,7 +106,7 @@
         *) usage ;;
       esac
 
-      exec ssh root@192.168.1.1 \
+      exec ssh "$router" \
         "uci set wireless.$1.disabled=$disabled && uci commit wireless && wifi reload radio0"
     '')
   ];
