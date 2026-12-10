@@ -79,6 +79,30 @@
   home.packages = [
     # For starship git_status module
     pkgs.gitoxide
+    (pkgs.writeShellScriptBin "wifi" ''
+      usage() {
+        printf '%s\n' 'Usage: wifi <name> {up|down}' >&2
+        exit 2
+      }
+
+      [ "$#" -eq 2 ] || usage
+
+      case "$1" in
+        ""|*[!a-zA-Z0-9_]*)
+          printf '%s\n' 'Wi-Fi section names must contain only letters, digits, and underscores.' >&2
+          exit 2
+          ;;
+      esac
+
+      case "$2" in
+        up) disabled=0 ;;
+        down) disabled=1 ;;
+        *) usage ;;
+      esac
+
+      exec ssh root@192.168.1.1 \
+        "uci set wireless.$1.disabled=$disabled && uci commit wireless && wifi reload radio0"
+    '')
   ];
 
   programs.oh-my-posh.enable = false;
