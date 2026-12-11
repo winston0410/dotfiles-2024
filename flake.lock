@@ -170,9 +170,7 @@
       "inputs": {
         "flake-parts": "flake-parts_2",
         "neovim-src": "neovim-src",
-        "nixpkgs": [
-          "nixpkgs"
-        ]
+        "nixpkgs": "nixpkgs"
       },
       "locked": {
         "lastModified": 1796774549,
@@ -185,6 +183,7 @@
       "original": {
         "owner": "nix-community",
         "repo": "neovim-nightly-overlay",
+        "rev": "9ba88f5b4ff993503646908d7f88b346229ab531",
         "type": "github"
       }
     },
@@ -228,17 +227,17 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1796465000,
-        "narHash": "sha256-XLk/3XG8HewsCup96zvoSelliDgIY5J/uQJTBHFRLLk=",
-        "owner": "nixos",
+        "lastModified": 1775126147,
+        "narHash": "sha256-J0dZU4atgcfo4QvM9D92uQ0Oe1eLTxBVXjJzdEMQpD0=",
+        "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "c8885d2a398f53541d10ffc942829889bb43c941",
+        "rev": "8d8c1fa5b412c223ffa47410867813290cdedfef",
         "type": "github"
       },
       "original": {
-        "owner": "nixos",
-        "ref": "nixos-26.11",
+        "owner": "NixOS",
         "repo": "nixpkgs",
+        "rev": "8d8c1fa5b412c223ffa47410867813290cdedfef",
         "type": "github"
       }
     },
@@ -260,6 +259,22 @@
         "owner": "bandithedoge",
         "repo": "nixpkgs-firefox-darwin",
         "rev": "7ae689d7b8a17209854d7966641d4201926f12c7",
+        "type": "github"
+      }
+    },
+    "nixpkgs_2": {
+      "locked": {
+        "lastModified": 1796465000,
+        "narHash": "sha256-XLk/3XG8HewsCup96zvoSelliDgIY5J/uQJTBHFRLLk=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "c8885d2a398f53541d10ffc942829889bb43c941",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-26.11",
+        "repo": "nixpkgs",
         "type": "github"
       }
     },
@@ -314,7 +329,7 @@
         "home-manager": "home-manager",
         "neovim-nightly-overlay": "neovim-nightly-overlay",
         "nixd": "nixd",
-        "nixpkgs": "nixpkgs",
+        "nixpkgs": "nixpkgs_2",
         "nixpkgs-firefox-darwin": "nixpkgs-firefox-darwin",
         "nur": "nur",
         "openspec": "openspec",

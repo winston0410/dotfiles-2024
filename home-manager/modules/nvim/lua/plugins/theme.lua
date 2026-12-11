@@ -25,7 +25,6 @@ vim.api.nvim_create_autocmd("User", {
             { src = "https://github.com/rose-pine/neovim" },
             { src = "https://github.com/oskarnurm/koda.nvim" },
             -- High contrast themes
-            { src = "https://github.com/nuvic/flexoki-nvim" }, -- it has limited plugin support
             { src = "https://github.com/miikanissi/modus-themes.nvim" },
             { src = "https://github.com/eldritch-theme/eldritch.nvim" },
             -- for fun
@@ -54,7 +53,6 @@ vim.api.nvim_create_autocmd("User", {
             "rose-pine-dawn.lua",
         })
         vim.opt.wildignore:append({
-            "flexoki.lua",
             "modus.lua",
             -- this light theme doesn't look good. The contrast is not good enough
             "modus_operandi.lua",

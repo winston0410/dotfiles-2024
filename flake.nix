@@ -15,8 +15,9 @@
     sops-nix.url = "github:Mic92/sops-nix";
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";
 
-    neovim-nightly-overlay.url = "github:nix-community/neovim-nightly-overlay";
-    neovim-nightly-overlay.inputs.nixpkgs.follows = "nixpkgs";
+    # Pin the 0.13 nightly and the Nixpkgs revision used by its cached CI build.
+    neovim-nightly-overlay.url = "github:nix-community/neovim-nightly-overlay/9ba88f5b4ff993503646908d7f88b346229ab531";
+    neovim-nightly-overlay.inputs.nixpkgs.url = "github:NixOS/nixpkgs/8d8c1fa5b412c223ffa47410867813290cdedfef";
 
     openspec.url = "github:Fission-AI/OpenSpec";
     openspec.inputs.nixpkgs.follows = "nixpkgs";

@@ -4,7 +4,7 @@
 
   programs.neovim = {
     enable = true;
-    package = pkgs.neovim-unwrapped;
+    package = inputs.neovim-nightly-overlay.packages.${pkgs.stdenv.hostPlatform.system}.neovim;
     extraLuaPackages = (ps:
       with ps; [
         luafilesystem
